@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Avail Support Services - The Common Ground</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css"> 
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #000; color: white; line-height: 1.6; }
+    .hero { padding: 60px 20px; text-align: center; background: #111; }
+    .hero h1 { font-size: 2.5rem; margin-bottom: 20px; color: #FFD700; }
+    .hero p { color: #ccc; max-width: 800px; margin: 0 auto; }
+    .info-box { max-width: 900px; margin: 40px auto; background: #222; padding: 25px; border-radius: 15px; }
+    .info-box h2 { color: #4a9eff; margin-bottom: 15px; }
+    .info-box p { margin-bottom: 15px; color: #ccc; }
+    .form-section { max-width: 600px; margin: 40px auto; background: #222; padding: 25px; border-radius: 15px; }
+    .form-section label { display: block; margin: 15px 0 5px; color: #FFD700; font-weight: bold; }
+    .form-section input, .form-section select {
+      width: 100%; padding: 10px; border-radius: 8px; border: none; margin-bottom: 15px;
+    }
+    .form-section button {
+      background: #4a9eff; border: none; padding: 12px 20px; border-radius: 25px;
+      color: white; font-weight: bold; cursor: pointer;
+    }
+    .form-section button:hover { background: #357abd; }
+  </style>
+</head>
+<body>
+  
+  <section class="hero">
+    <h1>🤝 Avail Support Services</h1>
+    <p>This support system addresses real-world challenges by connecting people with resources, mentors, and opportunities that can transform their lives.</p>
+  </section>
+
+  <div class="info-box">
+    <h2>Our Support Includes:</h2>
+    <p>🎓 Scholarships and funding help learners access education and life-changing opportunities regardless of their background.</p>
+    <p>🤝 Volunteer mentors teach skills, share expertise, and guide individuals towards personal growth.</p>
+    <p>💡 This support system addresses real-world challenges by connecting people with resources, mentors, and opportunities that can transform their lives.</p>
+    <p>🧑‍⚕️ Counselors and help desks offer both emotional support as well as practical advice for those facing difficulties.</p>
+    <p>💻 Technical educators empower users with digital and vocational skills needed for employment and independence.</p>
+  </div>
+
+  <!-- Form -->
+  <div class="form-section">
+    <form id="supportForm">
+      <label for="apply">Apply for:</label>
+      <select id="apply" name="apply">
+        <option>Scholarship</option>
+        <option>Volunteer Mentors</option>
+        <option>Counselling Sessions</option>
+        <option>Technical Educators</option>
+        <option>Learning a new Language</option>
+      </select>
+
+      <label for="name">Your Name:</label>
+      <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+      <label for="contact">Contact Info:</label>
+      <input type="text" id="contact" name="contact" placeholder="Email or phone number" required>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <!-- Google Sheets Integration -->
+  <script>
+    // ⚡ Replace this with your Google Apps Script Web App URL
+    const scriptURL = "https://script.google.com/macros/s/AKfycbygXZcWW3iYZC1YUKkkuYa1dGwhMaysuoVAABNwCv0U5S-j-s5t128Z3VmRlfJxYYcr/exec";
+
+    document.getElementById("supportForm").addEventListener("submit", e => {
+      e.preventDefault();
+
+      const formData = {
+        name: document.getElementById("name").value,
+        contact: document.getElementById("contact").value,
+        apply: document.getElementById("apply").value
+      };
+
+      fetch(scriptURL, {
+        method: "POST",
+        body: JSON.stringify(formData)
+      })
+      .then(res => res.json())
+      .then(data => {
+        alert("✅ Your service has been booked successfully!");
+        document.getElementById("supportForm").reset();
+      })
+      .catch(err => {
+        console.error("Error:", err);
+        alert("❌ There was an error submitting your request. Try again!");
+      });
+    });
+  </script>
+</body>
+</html>

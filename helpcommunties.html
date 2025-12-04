@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Help Communities</title>
+  <style>
+    body {
+      background: #111;
+      color: #fafafa;
+      font-family: 'Segoe UI',sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #222;
+      border-radius: 18px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+      padding: 36px;
+      width: 92%;
+      max-width: 480px;
+      margin: 32px 0;
+    }
+    h2 {
+      color: #ffd700;
+      margin-bottom: 16px;
+      display: flex; align-items: center;
+      gap: 10px;
+    }
+    .desc { margin-bottom: 20px; }
+    .task-list {
+      background: #191919;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 24px;
+    }
+    .task-list li {
+      margin: 8px 0;
+    }
+    .btn-group {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+    .icon-heart {
+      color: #ff5555;
+      font-size: 20px;
+      margin-right: 7px;
+      vertical-align: middle;
+    }
+    button {
+      background: #ffeecd;
+      border: none;
+      border-radius: 12px;
+      color: #333;
+      font-size: 17px;
+      padding: 11px 26px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex; align-items: center;
+      transition: box-shadow 0.2s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.13);
+    }
+    button:active { background: #fff1e7; }
+    select, input[type="text"], input[type="number"] {
+      margin-top: 14px;
+      padding: 9px;
+      border-radius: 7px;
+      border: none;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.09);
+      font-size: 16px;
+      width: 92%;
+    }
+    .form-section {
+      background: #181818;
+      border-radius: 10px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.15);
+      padding: 16px;
+      margin-top: 18px;
+      text-align: left;
+    }
+    .form-section label {
+      color: #ffd700;
+      display: block;
+      margin: 8px 0 3px 0;
+    }
+    .submit-btn {
+      margin-top: 15px;
+      background: #ffd700;
+      color: #222;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 9px 22px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2><span class="icon-heart">&#10084;</span>Help Communities</h2>
+    <div class="desc">
+      Everyone deserves the chance to work—whether specially abled, unemployed, or looking for part-time opportunities.
+    </div>
+    <ul class="task-list">
+      <li>Mobility Assistance – Support for people with limited mobility.</li>
+      <li>Storytelling & Reading – Read books or narrate stories to children, elderly, and visually impaired.</li>
+      <li>Basic Education – Help with literacy, numeracy, homework.</li>
+      <li>Digital Literacy – Teach safe use of mobile phones, apps, and the internet.</li>
+      <li>Skill Training – Conduct workshops: handicrafts, coding, spoken English, etc.</li>
+      <li>Talent Hunts & Cultural Events – Platform for showcasing hidden talents.</li>
+      <li>Environmental Drives – Tree-planting, cleanliness campaigns, eco-awareness.</li>
+    </ul>
+    <div class="btn-group">
+      <button id="volunteer-btn"><span class="icon-heart">&#10084;</span>Volunteer</button>
+      <button id="donate-btn"><span class="icon-heart">&#10084;</span>Donate</button>
+    </div>
+
+    <div id="volunteer-form" class="form-section" style="display:none;">
+      <label for="vol-type">Select volunteering area:</label>
+      <select id="vol-type">
+        <option value="">Choose area</option>
+        <option>Mobility Assistance</option>
+        <option>Storytelling & Reading</option>
+        <option>Basic Education</option>
+        <option>Digital Literacy</option>
+        <option>Skill Training</option>
+        <option>Talent Hunts & Events</option>
+        <option>Environmental Drives</option>
+      </select>
+      <label for="vol-name">Your Name:</label>
+      <input type="text" id="vol-name" placeholder="Enter name..." />
+      <label for="vol-contact">Contact Info:</label>
+      <input type="text" id="vol-contact" placeholder="Email or phone..." />
+      <button class="submit-btn" onclick="alert('Thank you for volunteering!')">Sign Up</button>
+    </div>
+
+    <div id="donate-form" class="form-section" style="display:none;">
+      <label for="donate-amt">Donation Amount (₹):</label>
+      <input type="number" id="donate-amt" min="1" placeholder="Amount..." />
+      <label for="donate-name">Your Name:</label>
+      <input type="text" id="donate-name" placeholder="Enter name..." />
+      <label for="donate-contact">Contact Info:</label>
+      <input type="text" id="donate-contact" placeholder="Email or phone..." />
+      <button class="submit-btn" onclick="alert('Thank you for your donation!')">Donate</button>
+    </div>
+  </div>
+
+  <script>
+    const volBtn = document.getElementById('volunteer-btn');
+    const donBtn = document.getElementById('donate-btn');
+    const volForm = document.getElementById('volunteer-form');
+    const donForm = document.getElementById('donate-form');
+    volBtn.onclick = function() {
+      volForm.style.display = volForm.style.display === 'block' ? 'none' : 'block';
+      donForm.style.display = 'none';
+    };
+    donBtn.onclick = function() {
+      donForm.style.display = donForm.style.display === 'block' ? 'none' : 'block';
+      volForm.style.display = 'none';
+    };
+  </script>
+</body>
+</html>
